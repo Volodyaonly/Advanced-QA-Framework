@@ -1,0 +1,179 @@
+﻿# Конфигурация фреймворка тестирования
+# YAML формат для удобства и гибкости
+
+environments:
+  dev:
+    base_url: "https://dev-api.example.com"
+    ui_base_url: "https://dev-app.example.com"
+    database:
+      host: "localhost"
+      port: 5432
+      name: "test_db_dev"
+    redis:
+      host: "localhost"
+      port: 6379
+    timeout: 30
+    
+  staging:
+    base_url: "https://staging-api.example.com"
+    ui_base_url: "https://staging-app.example.com"
+    database:
+      host: "staging-db.example.com"
+      port: 5432
+      name: "test_db_staging"
+    redis:
+      host: "staging-redis.example.com"
+      port: 6379
+    timeout: 60
+    
+  prod:
+    base_url: "https://api.example.com"
+    ui_base_url: "https://app.example.com"
+    database:
+      host: "prod-db.example.com"
+      port: 5432
+      name: "test_db_prod"
+    redis:
+      host: "prod-redis.example.com"
+      port: 6379
+    timeout: 90
+
+browsers:
+  chrome:
+    headless: true
+    window_size: "1920x1080"
+    arguments:
+      - "--no-sandbox"
+      - "--disable-dev-shm-usage"
+      - "--disable-gpu"
+      - "--disable-notifications"
+    experimental_options:
+      useAutomationExtension: false
+    
+  firefox:
+    headless: true
+    window_size: "1920x1080"
+    arguments:
+      - "-headless"
+      
+  edge:
+    headless: true
+    window_size: "1920x1080"
+
+api:
+  default_headers:
+    Content-Type: "application/json"
+    Accept: "application/json"
+    User-Agent: "Advanced-QA-Framework/2.0"
+  retry:
+    max_retries: 3
+    backoff_factor: 1
+    status_forcelist: [500, 502, 503, 504, 429]
+  timeout: 30
+  validate_ssl: true
+
+ui:
+  default_wait_timeout: 30
+  poll_frequency: 0.5
+  implicit_wait: 10
+  page_load_timeout: 60
+  script_timeout: 30
+
+database:
+  postgresql:
+    pool_size: 10
+    max_overflow: 20
+    pool_recycle: 3600
+    echo: false
+    
+  mysql:
+    pool_size: 10
+    max_overflow: 20
+    pool_recycle: 3600
+    echo: false
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  file:
+    enabled: true
+    path: "logs/test_framework.log"
+    max_size: "10MB"
+    backup_count: 5
+  console:
+    enabled: true
+    colors: true
+
+reporting:
+  allure:
+    enabled: true
+    results_dir: "allure-results"
+    report_dir: "reports/allure"
+    
+  html:
+    enabled: true
+    report_dir: "reports/html"
+    
+  junit:
+    enabled: true
+    report_dir: "reports/junit"
+    
+  slack:
+    enabled: false
+    webhook_url: ""
+    channel: "#qa-reports"
+    
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "qa@example.com"
+    recipients: ["team@example.com"]
+
+performance:
+  locust:
+    host: "http://localhost:8089"
+    users: 100
+    spawn_rate: 10
+    run_time: "1m"
+    
+  k6:
+    vus: 10
+    duration: "30s"
+
+test_data:
+  generators:
+    users:
+      count: 1000
+      locales: ["en_US", "ru_RU"]
+    products:
+      count: 500
+      categories: ["electronics", "clothing", "books", "home"]
+  paths:
+    json: "data/test_data/json"
+    csv: "data/test_data/csv"
+    sql: "data/test_data/sql"
+
+security:
+  scan_types:
+    - "sql_injection"
+    - "xss"
+    - "csrf"
+    - "auth"
+  tools:
+    zap:
+      enabled: false
+      api_key: ""
+    burp:
+      enabled: false
+      api_url: ""
+
+notifications:
+  on_failure:
+    - "slack"
+    - "email"
+  on_success:
+    - "slack"
+  threshold:
+    failure_rate: 10  # проценты
