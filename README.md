@@ -376,11 +376,6 @@ make test
 
 Этот проект распространяется под лицензией MIT. Подробнее см. в файле LICENSE.
 
-## 👥 Авторы
-
-- **Команда QA Automation** - [team@example.com](mailto:team@example.com)
-- **Поддержка**: [support@example.com](mailto:support@example.com)
-
 ## 🔗 Полезные ссылки
 
 - [Документация](docs/README.md)
